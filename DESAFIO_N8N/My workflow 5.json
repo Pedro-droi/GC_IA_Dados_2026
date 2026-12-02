@@ -1,0 +1,254 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pesquisa de campo - comércios",
+        "formDescription": " Resgistro rápido das dores e rotina dos comércios ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Comercio",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contato",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Canal de Entrada",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "WhatsApp"
+                  },
+                  {
+                    "option": "Instagram"
+                  },
+                  {
+                    "option": "Balcao"
+                  },
+                  {
+                    "option": "Telefone"
+                  },
+                  {
+                    "option": "Varios"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Tarefa Repetitiva",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Gargalo no pico",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Botão magico",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Nivel de Dor",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Alta (quer resolver ja)"
+                  },
+                  {
+                    "option": "Media (Tem interesse)"
+                  },
+                  {
+                    "option": "Baixa (So pesquisando)"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cc65c5cb-4de7-4087-a7a0-2ef9ca98babc",
+      "name": "On form submission",
+      "webhookId": "6223c308-930e-42ae-aa04-f869bf2715c6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fe65dbf-9509-45d0-bf8a-878efef897ef",
+              "name": "data_visita",
+              "value": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "0ae4b71a-2474-4055-97c0-8fb52d5230da",
+              "name": "status_comercial",
+              "value": "Novo Lead de campo",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        0
+      ],
+      "id": "338842a3-21e1-4d86-abf3-267e8e28713d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1376b545-8cd5-45f3-a43d-4465e0b4e416",
+              "leftValue": "={{ $json['Nivel de Dor'] }}",
+              "rightValue": "Alta",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c8f8d9ee-ed5d-4dc9-badc-2cde115b2fb7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "177df3f0-2320-4d33-8747-3871cd994a46",
+              "name": "acao_recomendada",
+              "value": "PADRAO - agendar follow-up da semana",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        112
+      ],
+      "id": "4f464493-7f1d-4f6b-837b-c902197a8952",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf6e37cd-6aaa-46de-8572-5ace4a9d8377",
+              "name": "acao_recomendada",
+              "value": "URGENTE-Enviar proposta em até 24h",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "697d3e15-9ad1-43ea-bba5-5fc459e2a7dd",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f310bcf5-eb86-409b-87fd-dc03c4e9fc76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"
+  },
+  "id": "hHDsDtWe7hTw60KD",
+  "tags": []
+}
